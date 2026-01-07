@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>USDT 地址核对与网络选择（2025）：TRC20/ERC20/BEP20 一次搞懂 + 防粘贴劫持</title>
+  <meta name="description" content="USDT 转账最常见翻车：网络选错、地址粘贴被替换、少核对前6后6。本页提供地址格式识别、网络选择规则、粘贴劫持防护、留证模板与 FAQ（含 FAQPage JSON-LD）。">
+  <meta name="keywords" content="USDT 地址核对,TRC20,ERC20,BEP20,地址粘贴被替换,网络选错,前6后6,TXID" />
+  <link rel="canonical" href="https://220219lol-cmd.github.io/seo26/" />
+
+  <style>
+    :root{
+      --bg:#06160f;
+      --panel:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.12);
+      --text:#eafff2;
+      --muted:rgba(234,255,242,.72);
+      --green:#22c55e;
+      --green2:#16a34a;
+      --gold:#f4d07b;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 520px at 12% 0%, rgba(34,197,94,.28), transparent 55%),
+        radial-gradient(900px 420px at 88% 12%, rgba(244,208,123,.18), transparent 60%),
+        linear-gradient(180deg, #04110b 0%, #06160f 40%, #04110b 100%);
+      line-height:1.9;
+    }
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 16px 70px}
+    .hero{
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:6px 12px;border-radius:999px;
+      background:rgba(34,197,94,.14);
+      border:1px solid rgba(34,197,94,.35);
+      color:#d9ffe7;font-weight:900;font-size:12px;
+    }
+    h1{margin:12px 0 6px;font-size:28px;letter-spacing:.2px}
+    .sub{margin:0;color:var(--muted);max-width:980px}
+
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:10px 14px;border-radius:999px;text-decoration:none;
+      font-weight:900;font-size:14px;
+      border:1px solid rgba(34,197,94,.35);
+      background:linear-gradient(90deg, rgba(34,197,94,.18), rgba(34,197,94,.06));
+      color:#eafff2;
+    }
+    .btn.primary{
+      border-color:transparent;
+      background:linear-gradient(90deg, var(--green), var(--green2));
+      color:#032012;
+      box-shadow:0 12px 30px rgba(34,197,94,.25);
+    }
+    .btn.gold{
+      border-color:rgba(244,208,123,.45);
+      background:linear-gradient(90deg, rgba(244,208,123,.22), rgba(244,208,123,.08));
+      color:#fff6dd;
+    }
+    .btn:hover{transform:translateY(-1px);transition:.15s}
+
+    .kpis{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:16px}
+    .kpi{
+      grid-column:span 4;
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      background:rgba(255,255,255,.06);
+      padding:14px;
+    }
+    .kpi b{display:block;font-size:14px}
+    .kpi p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    @media(max-width:900px){.kpi{grid-column:span 12} h1{font-size:24px}}
+
+    .section{
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+    }
+    .section h2{margin:0 0 10px;font-size:20px;color:#d9ffe7}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .card{
+      grid-column:span 6;
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      background:rgba(255,255,255,.06);
+      padding:14px;
+    }
+    @media(max-width:900px){.card{grid-column:span 12}}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .card ul{margin:0;padding-left:18px;color:var(--muted)}
+    .card li{margin:6px 0}
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      margin-top:12px;
+      background:rgba(0,0,0,.16);
+    }
+    .table th,.table td{padding:12px 12px;text-align:left}
+    .table th{background:rgba(34,197,94,.10);font-size:13px}
+    .table td{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+
+    .code{
+      margin-top:12px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:#0b1220;
+      color:#e5e7eb;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      font-size:13px;
+      overflow:auto;
+    }
+
+    .callout{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:18px;
+      border:1px dashed rgba(244,208,123,.55);
+      background:rgba(244,208,123,.10);
+      color:#fff6dd;
+      font-weight:900;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:12px 14px;
+      background:rgba(0,0,0,.12);
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:900}
+    .fine{margin-top:14px;color:rgba(234,255,242,.60);font-size:12px}
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">SEO26 · 地址核对 + 网络选择 + 防粘贴劫持</span>
+      <h1>USDT 地址核对与网络选择（2025）：一次搞懂 TRC20 / ERC20 / BEP20</h1>
+      <p class="sub">
+        USDT 转账最常见的翻车只有两类：<b>网络选错</b>、<b>地址被替换/核对不严</b>。
+        这页给你“看一眼就能判断”的规则 + 可复制的留证模板，建议收藏。
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="https://usdtonlinecasino.com/" target="_blank" rel="noopener">主站资源中心</a>
+        <a class="btn gold" href="https://usdtonlinecasino.com/usdt-payment-guide/" target="_blank" rel="noopener">USDT 支付教学</a>
+        <a class="btn" href="https://usdtonlinecasino.com/usdt-faq/" target="_blank" rel="noopener">USDT FAQ</a>
+        <a class="btn" href="https://usdtonlinecasino.com/usdt-news/" target="_blank" rel="noopener">USDT 最新资讯</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><b>先看：网络</b><p>平台给 TRC20 就只用 TRC20；不要混用</p></div>
+        <div class="kpi"><b>再看：地址</b><p>每次都核对“前6后6”，避免粘贴被替换</p></div>
+        <div class="kpi"><b>最后：留证</b><p>TXID + 时间 + 地址截图，出问题不吃亏</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>1）地址“长相”快速识别（不求背，只求会看）</h2>
+      <table class="table">
+        <thead><tr><th>网络/生态</th><th>常见地址开头</th><th>你该怎么做</th><th>常见翻车点</th></tr></thead>
+        <tbody>
+          <tr><td>TRC20（Tron）</td><td>T…</td><td>平台给 TRC20 地址就用 TRC20</td><td>用 ERC20 发到 TRC20 地址</td></tr>
+          <tr><td>ERC20（Ethereum）</td><td>0x…</td><td>平台给 0x… 多为 ERC20（也可能是其他 EVM）</td><td>费率/拥堵导致 Pending</td></tr>
+          <tr><td>BEP20（BSC）</td><td>0x…</td><td>同样是 0x…，关键看对方要求网络</td><td>把 ERC20 当成 BEP20（或反过来）</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">✅ 重点：很多网络地址都长得像 0x…，别靠猜！永远按“对方提供的网络”来选。</div>
+    </section>
+
+    <section class="section">
+      <h2>2）防“粘贴被替换”（非常重要）</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>你必须养成的 3 个动作</h3>
+          <ul>
+            <li><b>核对前6后6：</b>每次粘贴后都对照一次</li>
+            <li><b>别手打地址：</b>手打容易错，尽量复制/扫码</li>
+            <li><b>先小额测试：</b>新地址/新平台/首次大额先小额</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>可疑信号（看到就停手）</h3>
+          <ul>
+            <li>粘贴后地址末尾莫名变化</li>
+            <li>复制同一地址却每次都不同</li>
+            <li>设备存在不明插件/“优化工具”</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">提示：粘贴劫持/剪贴板替换是现实存在的风险。你只要坚持“前6后6”，就能挡掉大多数坑。</p>
+    </section>
+
+    <section class="section">
+      <h2>3）留证模板（复制就能用）</h2>
+      <div class="code">
+【类型】USDT 转账核对/延迟排查<br>
+【网络】TRC20 / ERC20 / BEP20：_____<br>
+【金额】____ USDT<br>
+【收款地址】_____（前6：_____ / 后6：_____）<br>
+【转账时间】_____<br>
+【TXID】_____（出现后补充 + 截图）<br><br>
+备注：若链上已确认但未入账，请提供确认数阈值要求与处理 ETA。
+      </div>
+      <div class="callout">✅ 没 TXID 先别急：等 TXID 出来再沟通，效率更高。</div>
+    </section>
+
+    <section class="section">
+      <h2>4）FAQ（常见问题）</h2>
+      <details><summary>Q1：为什么 0x… 地址有时是 ERC20，有时又是 BEP20？</summary><p>因为它们都属于 EVM 体系，地址格式相同。关键不是地址长相，而是“对方要求的网络”。</p></details>
+      <details><summary>Q2：我每次都复制地址了，为什么还要核对前6后6？</summary><p>因为剪贴板可能被替换。核对前6后6是最低成本、最高收益的安全动作。</p></details>
+      <details><summary>Q3：新地址第一次转账怎么做最稳？</summary><p>先小额测试成功，再放大金额；并保存 TXID、时间、地址截图留证。</p></details>
+      <details><summary>Q4：链上确认了但平台没入账怎么办？</summary><p>先确认确认数是否达标；达标仍未入账，用 TXID + 截图提交工单，要求进度与 ETA。</p></details>
+      <p class="fine">免责声明：本页为科普/教育用途，请遵守所在地法律与规则，自行评估风险。</p>
+    </section>
+  </main>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"为什么 0x… 地址有时是 ERC20，有时又是 BEP20？",
+        "acceptedAnswer":{"@type":"Answer","text":"因为它们都属于 EVM 体系，地址格式相同。关键不是地址长相，而是“对方要求的网络”。"}},
+      {"@type":"Question","name":"我每次都复制地址了，为什么还要核对前6后6？",
+        "acceptedAnswer":{"@type":"Answer","text":"因为剪贴板可能被替换。核对前6后6是最低成本、最高收益的安全动作。"}},
+      {"@type":"Question","name":"新地址第一次转账怎么做最稳？",
+        "acceptedAnswer":{"@type":"Answer","text":"先小额测试成功，再放大金额；并保存 TXID、时间、地址截图留证。"}},
+      {"@type":"Question","name":"链上确认了但平台没入账怎么办？",
+        "acceptedAnswer":{"@type":"Answer","text":"先确认确认数是否达标；达标仍未入账，用 TXID + 截图提交工单，要求进度与 ETA。"}}
+    ]
+  }
+  </script>
+</body>
+</html>
